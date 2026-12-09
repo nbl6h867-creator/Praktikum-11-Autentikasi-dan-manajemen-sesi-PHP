@@ -146,6 +146,31 @@ class Database
         $stmt->close();
         return $ok;
     }
+    // === METHOD PRAKTIKUM 11: AUTENTIKASI ===
+    public function findUserByEmail($email)
+    {
+        $stmt = $this->conn->prepare(
+            "SELECT id, nama, email, password_hash, role FROM users WHERE email = ? LIMIT 1"
+        );
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc() ?: null;
+        $stmt->close();
+        return $user;
+    }
+
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = "user";
+        $stmt = $this->conn->prepare(
+            "INSERT INTO users (nama, email, password_hash, role) VALUES (?, ?, ?, ?)"
+        );
+        $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
+        $ok = $stmt->execute();
+        $stmt->close();
+        return $ok;
+    }
 
     public function close()
     {
