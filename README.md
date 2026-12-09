@@ -1,4 +1,5 @@
 # Lab10Web_php_oop - Praktikum 10 & 11: PHP OOP, Framework Modular, dan Autentikasi
+Tugas ini adalah lanjutan dari praktikum 10 dan tugas ini memakai memakai folder praktikum 10
 
 ## Deskripsi Project
 
